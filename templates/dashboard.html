@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Coach Frank{% endblock %}
+
+{% block content %}
+<div class="h-screen flex bg-gray-900">
+    <!-- Sidebar -->
+    <div class="w-80 bg-gray-800 border-r border-gray-700 flex flex-col">
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-gray-700">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🛹</span>
+                    <span class="text-xl font-bold text-white">Coach Frank</span>
+                </div>
+                <a href="{{ url_for('logout') }}" 
+                   class="text-gray-400 hover:text-white transition"
+                   title="Logout">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                </a>
+            </div>
+            
+            <!-- New Chat Button -->
+            <button 
+                id="new-chat-btn"
+                class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-4 py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                New Chat
+            </button>
+        </div>
+        
+        <!-- Conversations List -->
+        <div class="flex-1 overflow-y-auto chat-scroll">
+            <div class="p-4 space-y-2" id="conversations-list">
+                {% for conv in conversations %}
+                <a href="{{ url_for('dashboard', conversation_id=conv.id) }}" 
+                   class="block p-4 rounded-lg hover:bg-gray-700 transition {% if selected_conversation and selected_conversation.id == conv.id %}bg-gray-700{% else %}bg-gray-800{% endif %}">
+                    <div class="text-white font-medium truncate">{{ conv.title }}</div>
+                    <div class="text-xs text-gray-400 mt-1">{{ conv.created_at[:10] }}</div>
+                </a>
+                {% endfor %}
+                
+                {% if not conversations %}
+                <div class="text-center text-gray-500 py-8">
+                    <p>No conversations yet.</p>
+                    <p class="text-sm mt-2">Click "New Chat" to start!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- User Info -->
+        <div class="p-4 border-t border-gray-700">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                    {{ current_user.name[0].upper() }}
+                </div>
+                <div class="flex-1">
+                    <div class="text-white font-medium">{{ current_user.name }}</div>
+                    <div class="text-xs text-gray-400">{{ current_user.email }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Chat Area -->
+    <div class="flex-1 flex flex-col">
+        {% if selected_conversation %}
+        <!-- Chat Header -->
+        <div class="bg-gray-800 border-b border-gray-700 px-6 py-4">
+            <h2 class="text-xl font-bold text-white">{{ selected_conversation.title }}</h2>
+        </div>
+        
+        <!-- Messages Area -->
+        <div id="messages-container" class="flex-1 overflow-y-auto chat-scroll p-6 space-y-4">
+            {% for message in messages %}
+            <div class="flex {% if message.role == 'user' %}justify-end{% else %}justify-start{% endif %}">
+                <div class="max-w-3xl {% if message.role == 'user' %}bg-purple-600{% else %}bg-gray-700{% endif %} rounded-lg px-6 py-4">
+                    {% if message.role == 'assistant' %}
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xl">🛹</span>
+                        <span class="font-semibold text-purple-300">Coach Frank</span>
+                    </div>
+                    {% endif %}
+                    <div class="text-white whitespace-pre-wrap">{{ message.content }}</div>
+                    <div class="text-xs {% if message.role == 'user' %}text-purple-200{% else %}text-gray-400{% endif %} mt-2">
+                        {{ message.created_at[11:16] }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Loading indicator (hidden by default) -->
+            <div id="loading-indicator" class="flex justify-start hidden">
+                <div class="max-w-3xl bg-gray-700 rounded-lg px-6 py-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xl">🛹</span>
+                        <span class="font-semibold text-purple-300">Coach Frank</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Message Input -->
+        <div class="bg-gray-800 border-t border-gray-700 p-6">
+            <form id="message-form" class="flex gap-4">
+                <input 
+                    type="text" 
+                    id="message-input"
+                    placeholder="Ask Coach Frank anything..."
+                    class="flex-1 px-6 py-4 bg-gray-900 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50"
+                    autocomplete="off"
+                >
+                <button 
+                    type="submit"
+                    id="send-btn"
+                    class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-lg font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    Send
+                </button>
+            </form>
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="flex-1 flex items-center justify-center">
+            <div class="text-center">
+                <div class="text-6xl mb-4">🛹</div>
+                <h2 class="text-2xl font-bold text-white mb-2">No conversation selected</h2>
+                <p class="text-gray-400 mb-6">Click "New Chat" to start a conversation with Coach Frank</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Store conversation ID for JavaScript -->
+<script>
+    const CONVERSATION_ID = "{{ selected_conversation.id if selected_conversation else '' }}";
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
+

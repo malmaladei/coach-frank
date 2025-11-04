@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Coach Frank - Your AI Skateboarding Coach{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900">
+    <!-- Navigation -->
+    <nav class="container mx-auto px-6 py-6">
+        <div class="flex justify-between items-center">
+            <div class="text-2xl font-bold text-white flex items-center gap-2">
+                <span class="text-4xl">🛹</span>
+                <span>COACH FRANK</span>
+            </div>
+            <a href="{{ url_for('login') }}" 
+               class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+                Login
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <div class="container mx-auto px-6 py-20">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-6xl font-extrabold text-white mb-6 leading-tight">
+                Level Up Your<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+                    Skateboarding Skills
+                </span>
+            </h1>
+            
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Get personalized coaching from Coach Frank, your AI-powered skateboarding mentor. 
+                Analyze your tricks, improve your technique, and progress faster than ever.
+            </p>
+            
+            <a href="{{ url_for('login') }}" 
+               class="inline-block bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition transform hover:scale-105 shadow-xl">
+                Start Training Now →
+            </a>
+        </div>
+    </div>
+    
+    <!-- Features Section -->
+    <div class="container mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Feature 1 -->
+            <div class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
+                <div class="text-4xl mb-4">💬</div>
+                <h3 class="text-xl font-bold text-white mb-3">Chat with Coach Frank</h3>
+                <p class="text-gray-400">
+                    Ask questions, get tips, and receive personalized advice in a natural conversation.
+                </p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
+                <div class="text-4xl mb-4">📸</div>
+                <h3 class="text-xl font-bold text-white mb-3">Trick Analysis</h3>
+                <p class="text-gray-400">
+                    Send photos of your tricks and get detailed feedback on technique and form.
+                </p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
+                <div class="text-4xl mb-4">🎯</div>
+                <h3 class="text-xl font-bold text-white mb-3">Track Progress</h3>
+                <p class="text-gray-400">
+                    Keep multiple conversations and see your improvement over time.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About Coach Frank -->
+    <div class="container mx-auto px-6 py-20">
+        <div class="max-w-4xl mx-auto bg-gradient-to-r from-purple-800 to-pink-800 rounded-2xl p-12 text-center">
+            <div class="text-6xl mb-4">🛹</div>
+            <h2 class="text-3xl font-bold text-white mb-4">Meet Coach Frank</h2>
+            <p class="text-lg text-gray-200 mb-6">
+                A legendary skateboarding coach from the underground scene, now powered by AI. 
+                Frank's been coaching skaters for years and knows every trick in the book. 
+                He's here to help you progress, whether you're learning your first ollie or 
+                perfecting your tre flips.
+            </p>
+            <p class="text-gray-300 italic">
+                "Keep it real, stay committed, and the board will follow." - Coach Frank
+            </p>
+        </div>
+    </div>
+    
+    <!-- Team Section -->
+    <div class="container mx-auto px-6 py-20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-4">Meet The Team</h2>
+            <p class="text-xl text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+                Passionate skaters and tech experts working together to revolutionize skateboarding coaching.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Team Member 1 -->
+                <div class="text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-5xl">
+                        🛹
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Frank Rodriguez</h3>
+                    <p class="text-purple-400 mb-3 font-semibold">Head Coach & Founder</p>
+                    <p class="text-gray-400">
+                        25+ years of skateboarding experience. Former pro skater turned coach, 
+                        dedicated to helping the next generation progress their skills.
+                    </p>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-full flex items-center justify-center text-5xl">
+                        💻
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Sarah Chen</h3>
+                    <p class="text-blue-400 mb-3 font-semibold">AI Engineer</p>
+                    <p class="text-gray-400">
+                        Machine learning expert with a passion for action sports. Built the AI 
+                        technology that powers Coach Frank's personalized training insights.
+                    </p>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="text-center">
+                    <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-green-600 to-emerald-600 rounded-full flex items-center justify-center text-5xl">
+                        🎯
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Mike Thompson</h3>
+                    <p class="text-green-400 mb-3 font-semibold">Performance Analyst</p>
+                    <p class="text-gray-400">
+                        Former physical therapist and skate coach. Specializes in injury prevention, 
+                        biomechanics, and helping skaters reach their peak performance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pricing Section -->
+    <div class="container mx-auto px-6 py-20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-4">Simple, Transparent Pricing</h2>
+            <p class="text-xl text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+                Choose the plan that fits your skateboarding journey. All plans include access to Coach Frank.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Free Plan -->
+                <div class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-xl p-8 border border-gray-700 hover:border-purple-500 transition">
+                    <h3 class="text-2xl font-bold text-white mb-2">Beginner</h3>
+                    <div class="text-4xl font-bold text-white mb-6">
+                        Free
+                    </div>
+                    <p class="text-gray-400 mb-6">Perfect for getting started with Coach Frank</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-2">✓</span>
+                            <span class="text-gray-300">5 chat sessions per month</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-2">✓</span>
+                            <span class="text-gray-300">Basic trick analysis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-2">✓</span>
+                            <span class="text-gray-300">Community access</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-gray-600 mr-2">✗</span>
+                            <span class="text-gray-500">Photo analysis</span>
+                        </li>
+                    </ul>
+                    <a href="{{ url_for('signup') }}" 
+                       class="block text-center bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition">
+                        Get Started
+                    </a>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl p-8 transform scale-105 shadow-2xl">
+                    <div class="bg-white text-purple-600 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">
+                        MOST POPULAR
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Pro Skater</h3>
+                    <div class="text-4xl font-bold text-white mb-6">
+                        $9<span class="text-lg">/month</span>
+                    </div>
+                    <p class="text-purple-100 mb-6">For serious skaters looking to progress</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <span class="text-white mr-2">✓</span>
+                            <span class="text-white">Unlimited chat sessions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-white mr-2">✓</span>
+                            <span class="text-white">Advanced trick analysis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-white mr-2">✓</span>
+                            <span class="text-white">Photo & video analysis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-white mr-2">✓</span>
+                            <span class="text-white">Personalized training plans</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-white mr-2">✓</span>
+                            <span class="text-white">Progress tracking & analytics</span>
+                        </li>
+                    </ul>
+                    <a href="{{ url_for('signup') }}" 
+                       class="block text-center bg-white text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                        Start Free Trial
+                    </a>
+                </div>
+                
+                <!-- Elite Plan -->
+                <div class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-xl p-8 border border-gray-700 hover:border-purple-500 transition">
+                    <h3 class="text-2xl font-bold text-white mb-2">Elite</h3>
+                    <div class="text-4xl font-bold text-white mb-6">
+                        $29<span class="text-lg">/month</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">For professionals and serious competitors</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-2">✓</span>
+                            <span class="text-gray-300">Everything in Pro</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-2">✓</span>
+                            <span class="text-gray-300">Priority 24/7 support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-2">✓</span>
+                            <span class="text-gray-300">Live video coaching sessions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-2">✓</span>
+                            <span class="text-gray-300">Competition prep assistance</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-2">✓</span>
+                            <span class="text-gray-300">Injury prevention guidance</span>
+                        </li>
+                    </ul>
+                    <a href="{{ url_for('signup') }}" 
+                       class="block text-center bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                        Go Elite
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Blog Section -->
+    <div class="container mx-auto px-6 py-20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-4">Latest From The Blog</h2>
+            <p class="text-xl text-gray-400 text-center mb-16 max-w-2xl mx-auto">
+                Tips, tricks, and insights from the skateboarding community.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-xl overflow-hidden border border-gray-700 hover:border-purple-500 transition">
+                    <div class="h-48 bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-6xl">
+                        🛹
+                    </div>
+                    <div class="p-6">
+                        <div class="text-purple-400 text-sm mb-2">Beginner Tips • 5 min read</div>
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            5 Essential Tips for Landing Your First Ollie
+                        </h3>
+                        <p class="text-gray-400 mb-4">
+                            Master the fundamental trick that opens the door to all other skateboarding tricks. 
+                            Learn proper foot placement, timing, and common mistakes to avoid.
+                        </p>
+                        <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold">
+                            Read More →
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Blog Post 2 -->
+                <article class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-xl overflow-hidden border border-gray-700 hover:border-purple-500 transition">
+                    <div class="h-48 bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center text-6xl">
+                        💪
+                    </div>
+                    <div class="p-6">
+                        <div class="text-blue-400 text-sm mb-2">Training • 7 min read</div>
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            Skateboarding Fitness: Exercises to Improve Your Skills
+                        </h3>
+                        <p class="text-gray-400 mb-4">
+                            Build strength, balance, and endurance with these off-board exercises designed 
+                            specifically for skateboarders looking to level up their performance.
+                        </p>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 font-semibold">
+                            Read More →
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Blog Post 3 -->
+                <article class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-xl overflow-hidden border border-gray-700 hover:border-purple-500 transition">
+                    <div class="h-48 bg-gradient-to-br from-green-600 to-emerald-600 flex items-center justify-center text-6xl">
+                        🎥
+                    </div>
+                    <div class="p-6">
+                        <div class="text-green-400 text-sm mb-2">Advanced • 10 min read</div>
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            How to Film Your Tricks for Better Analysis
+                        </h3>
+                        <p class="text-gray-400 mb-4">
+                            Get the most out of video analysis with these pro tips on camera angles, 
+                            lighting, and capturing the details that matter for trick progression.
+                        </p>
+                        <a href="#" class="text-green-400 hover:text-green-300 font-semibold">
+                            Read More →
+                        </a>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" 
+                   class="inline-block bg-gray-800 hover:bg-gray-700 text-white px-8 py-3 rounded-lg font-semibold border border-gray-700 hover:border-purple-500 transition">
+                    View All Articles
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CTA Section -->
+    <div class="container mx-auto px-6 py-20 text-center">
+        <h2 class="text-4xl font-bold text-white mb-6">Ready to Shred?</h2>
+        <p class="text-xl text-gray-300 mb-8">Join Coach Frank and start improving today.</p>
+        <a href="{{ url_for('login') }}" 
+           class="inline-block bg-white text-gray-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105 shadow-xl">
+            Get Started - It's Free
+        </a>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="container mx-auto px-6 py-8 text-center text-gray-500 border-t border-gray-800">
+        <p>&copy; 2025 Coach Frank. Built for skaters, by skaters.</p>
+    </footer>
+</div>
+{% endblock %}
+
